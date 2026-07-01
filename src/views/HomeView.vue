@@ -6,10 +6,10 @@ import { topicGroups, getTopicsByGroup } from '@/data/topics'
 <template>
   <main class="home">
     <header class="home__hero">
-      <h1>Vue Interview Preparation</h1>
+      <h1>Глоссарий Vue</h1>
       <p>
-        Practical examples and explanations for middle+ and senior frontend interviews.
-        Covers Vue 2, Options API, reactivity internals, Vue 3, and ecosystem topics.
+        Практические примеры и объяснения по Vue 2, Options API, реактивности, Vue 3 и экосистеме.
+        Каждый раздел показывает, как механизм работает под капотом.
       </p>
     </header>
 
