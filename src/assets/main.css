@@ -43,3 +43,36 @@ select {
     background: var(--color-background-soft);
   }
 }
+
+/* Общие стили для демо, где важно показать «UI vs память» */
+.demo-feedback {
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  font-size: 0.9rem;
+}
+
+.demo-legend {
+  font-size: 0.9rem;
+}
+
+.demo-legend__success {
+  color: hsla(160, 100%, 35%, 1);
+  font-weight: 600;
+}
+
+.demo-legend__warn {
+  color: hsla(0, 70%, 55%, 1);
+  font-weight: 600;
+}
+
+button.demo-btn--success {
+  border-color: hsla(160, 100%, 37%, 0.55);
+  background: hsla(160, 100%, 37%, 0.12);
+}
+
+button.demo-btn--warn {
+  border-color: hsla(0, 70%, 55%, 0.45);
+  background: hsla(0, 70%, 55%, 0.1);
+}
