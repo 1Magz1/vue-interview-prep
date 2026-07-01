@@ -31,6 +31,7 @@ export const topics: Topic[] = [
     subtopics: [
       'Жизненный цикл и модель компонента',
       'Vuex, mixins, filters (legacy)',
+      'Порядок выполнения mixins',
       'Отличия от Vue 3',
       'Типичные ошибки при миграции',
     ],
