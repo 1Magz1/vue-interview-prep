@@ -7,6 +7,7 @@ import Vue2OverviewView from '../views/topics/Vue2OverviewView.vue'
 import Vue3ReactivityView from '../views/topics/Vue3ReactivityView.vue'
 import CompositionApiView from '../views/topics/CompositionApiView.vue'
 import RouterTopicView from '../views/topics/RouterTopicView.vue'
+import PiniaTopicView from '../views/topics/PiniaTopicView.vue'
 import { topics } from '@/data/topics'
 import {
   isDemoAuthenticated,
@@ -20,6 +21,7 @@ const customViews: Record<string, typeof TopicView> = {
   'vue3-reactivity': Vue3ReactivityView,
   'composition-api': CompositionApiView,
   router: RouterTopicView,
+  pinia: PiniaTopicView,
 }
 
 const topicRoutes = topics
