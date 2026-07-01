@@ -1,7 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import TopicView from '../views/TopicView.vue'
+import Vue2ReactivityView from '../views/topics/Vue2ReactivityView.vue'
 import { topics } from '@/data/topics'
+
+const customViews: Record<string, typeof TopicView> = {
+  'vue2-reactivity': Vue2ReactivityView,
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,7 +19,7 @@ const router = createRouter({
     ...topics.map((topic) => ({
       path: topic.path,
       name: topic.id,
-      component: TopicView,
+      component: customViews[topic.id] ?? TopicView,
     })),
   ],
 })
