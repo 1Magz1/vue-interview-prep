@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
+import DemoButtonLegend from '@/components/demo/DemoButtonLegend.vue'
 import DemoCard from '@/components/demo/DemoCard.vue'
+import DemoFeedback from '@/components/demo/DemoFeedback.vue'
+import DemoValuePair from '@/components/demo/DemoValuePair.vue'
 import LessonDetails from '@/components/demo/LessonDetails.vue'
 import LessonKeyPoint from '@/components/demo/LessonKeyPoint.vue'
 import {
@@ -13,26 +16,33 @@ import {
 
 const state = createVue2LikeState<{ name: string; surname?: string }>({ name: 'Анна' })
 const watcherRuns = ref(0)
-const serializedState = ref('')
+const watcherState = ref('')
+const memoryState = ref(toSnapshot(state))
 const lastAction = ref('Нажмите кнопку, чтобы добавить новое поле')
 
 const stop = watchEffect(() => {
   trackObject(state)
   watcherRuns.value += 1
-  serializedState.value = toSnapshot(state)
+  watcherState.value = toSnapshot(state)
 })
 
 onUnmounted(stop)
 
+function syncMemory(): void {
+  memoryState.value = JSON.stringify(state)
+}
+
 function addSurnameDirectly(): void {
   state.surname = 'Иванова'
+  syncMemory()
   lastAction.value =
-    'Прямое присваивание добавило поле в объект, но watcher не подписан на новый ключ.'
+    'Прямое присваивание: в памяти появился surname, но watcher не обновился — UI не увидел новый ключ.'
 }
 
 function addSurnameWithVueSet(): void {
   vueSet(state, 'surname', 'Петрова')
-  lastAction.value = 'Vue.set создал реактивный getter/setter и уведомил watcher.'
+  syncMemory()
+  lastAction.value = 'Vue.set: watcher обновился, UI и память синхронизированы.'
 }
 </script>
 
@@ -46,18 +56,26 @@ function addSurnameWithVueSet(): void {
       <code>data</code>. Новые поля нужно добавлять через <code>Vue.set</code>.
     </LessonKeyPoint>
 
-    <p><strong>Объект в watcher:</strong> {{ serializedState }}</p>
+    <DemoFeedback :message="lastAction" />
+
+    <DemoValuePair
+      ui-label="В watcher"
+      :ui="watcherState"
+      memory-label="В памяти"
+      :memory="memoryState"
+    />
     <p><strong>Watcher сработал:</strong> {{ watcherRuns }} раз</p>
-    <p class="last-action">{{ lastAction }}</p>
 
     <div class="actions">
-      <button type="button" @click="addSurnameDirectly">
+      <button type="button" class="demo-btn--warn" @click="addSurnameDirectly">
         Добавить surname напрямую
       </button>
-      <button type="button" class="primary" @click="addSurnameWithVueSet">
+      <button type="button" class="demo-btn--success" @click="addSurnameWithVueSet">
         Добавить surname через Vue.set
       </button>
     </div>
+
+    <DemoButtonLegend />
 
     <LessonDetails>
       <ol>
@@ -84,27 +102,5 @@ function addSurnameWithVueSet(): void {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.last-action {
-  padding: 0.75rem 0.9rem;
-  border-radius: 8px;
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
-  font-size: 0.9rem;
-}
-
-button {
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-background);
-  color: var(--color-heading);
-  cursor: pointer;
-}
-
-button.primary {
-  border-color: hsla(160, 100%, 37%, 0.6);
-  background: hsla(160, 100%, 37%, 0.12);
 }
 </style>

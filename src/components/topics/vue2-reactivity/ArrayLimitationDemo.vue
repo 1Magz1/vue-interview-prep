@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
+import DemoButtonLegend from '@/components/demo/DemoButtonLegend.vue'
 import DemoCard from '@/components/demo/DemoCard.vue'
+import DemoFeedback from '@/components/demo/DemoFeedback.vue'
+import DemoValuePair from '@/components/demo/DemoValuePair.vue'
 import LessonDetails from '@/components/demo/LessonDetails.vue'
 import LessonKeyPoint from '@/components/demo/LessonKeyPoint.vue'
 import {
@@ -82,27 +85,34 @@ function resetItems(): void {
       невидимыми для watcher-а.
     </LessonKeyPoint>
 
-    <div class="stats">
-      <p><strong>Массив в watcher:</strong> [{{ reactiveItems }}]</p>
-      <p><strong>Реальный массив в памяти:</strong> [{{ actualItems }}]</p>
-      <p><strong>Watcher сработал:</strong> {{ watcherRuns }} раз</p>
-      <p class="last-action">{{ lastAction }}</p>
+    <DemoFeedback :message="lastAction" />
+
+    <DemoValuePair
+      ui-label="Массив в watcher"
+      :ui="`[${reactiveItems}]`"
+      memory-label="Массив в памяти"
+      :memory="`[${actualItems}]`"
+    />
+    <p><strong>Watcher сработал:</strong> {{ watcherRuns }} раз</p>
+
+    <div class="actions">
+      <button type="button" class="demo-btn--warn" @click="setByIndex">items[0] = 'Svelte'</button>
+      <button type="button" class="demo-btn--warn" @click="changeLength">items.length = 1</button>
     </div>
 
     <div class="actions">
-      <p class="actions__title">Не реактивно</p>
-      <button type="button" class="danger" @click="setByIndex">items[0] = 'Svelte'</button>
-      <button type="button" class="danger" @click="changeLength">items.length = 1</button>
-    </div>
-
-    <div class="actions">
-      <p class="actions__title">Реактивно</p>
-      <button type="button" class="success" @click="pushItem">items.push('Solid')</button>
-      <button type="button" class="success" @click="popItem">items.pop()</button>
-      <button type="button" class="success" @click="spliceItems">items.splice(1, 1, 'Preact')</button>
-      <button type="button" class="success" @click="setByVueSet">Vue.set(items, 0, 'Qwik')</button>
+      <button type="button" class="demo-btn--success" @click="pushItem">items.push('Solid')</button>
+      <button type="button" class="demo-btn--success" @click="popItem">items.pop()</button>
+      <button type="button" class="demo-btn--success" @click="spliceItems">
+        items.splice(1, 1, 'Preact')
+      </button>
+      <button type="button" class="demo-btn--success" @click="setByVueSet">
+        Vue.set(items, 0, 'Qwik')
+      </button>
       <button type="button" @click="resetItems">Сбросить массив</button>
     </div>
+
+    <DemoButtonLegend />
 
     <LessonDetails>
       <ol>
@@ -132,58 +142,9 @@ function resetItems(): void {
 </template>
 
 <style scoped>
-.stats {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.last-action {
-  margin-top: 0.35rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 8px;
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
-  font-size: 0.9rem;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.actions__title {
-  width: 100%;
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-text);
-}
-
-button {
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-background);
-  color: var(--color-heading);
-  cursor: pointer;
-}
-
-button.success {
-  border-color: hsla(160, 100%, 37%, 0.55);
-  background: hsla(160, 100%, 37%, 0.12);
-}
-
-button.danger {
-  border-color: hsla(0, 70%, 55%, 0.45);
-  background: hsla(0, 70%, 55%, 0.1);
-}
-
-code {
-  font-family: ui-monospace, monospace;
-  font-size: 0.85em;
 }
 </style>
